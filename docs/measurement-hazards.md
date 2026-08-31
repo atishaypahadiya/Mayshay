@@ -885,6 +885,41 @@ about denominators in general. It was **having written down, in advance,
 which population the decision was about** -- precisely enough that two
 candidate counters could not both satisfy it.
 
+### Instance twenty-six: a tolerance chosen is indistinguishable from a tolerance derived
+
+Recorded **before** the failure, which is not this document's habit and is
+deliberate: Phase 6 is a phase of thresholds, and this is the shape they
+fail in.
+
+Phase 4 compares text drawn by Pillow against advances measured from the
+font's `hmtx` table. The two cannot agree exactly -- Pillow rasterizes to
+whole pixels and hints -- so the test needs a tolerance. There are two ways
+to get one:
+
+* **Derived.** Measure the disagreement across strings and sizes, find what
+  the rasterizer's rounding actually costs, and write the number down with
+  that derivation beside it.
+* **Chosen.** Try `0.5`, watch it fail, try `1.0`, watch it pass, keep it.
+
+**The two produce the same line of code.** `abs(drawn - measured) < 1.0` is
+identical either way, and nothing downstream can tell them apart -- not a
+reviewer, not the suite, not the author six weeks later.
+
+The difference only appears **later, on the day the test fails**. Against a
+derived tolerance, widening it is a visible claim that the system changed,
+and the derivation is right there to be re-run and contradicted. Against a
+chosen one, widening it is just picking a bigger number the way the first
+one was picked, and there is nothing to contradict. **The derivation is not
+about getting a better number. It is about making a later change to that
+number legible as a change.**
+
+The general form, and the reason this is here before Phase 6 rather than
+after: **any constant that a test compares against should carry the
+measurement that produced it**, or the test degrades into a record of what
+the code currently does. That is the same failure as instance seventeen's
+residual bucket -- a check that cannot fail for a stated reason cannot be
+read as an alarm -- arriving through a magic number instead of a category.
+
 ### Writing a rule down does not install it
 
 Every instance in this document was caught by **measurement**:
@@ -911,6 +946,7 @@ Every instance in this document was caught by **measurement**:
 | 23 a scripted edit that changed nothing | making the postcondition part of the operation, not a thing to remember |
 | 24 three pages reporting floats gate nothing | widening the corpus, and finding the old sample at the floor of the distribution |
 | 25 a float share of 0.7% that was really 6.5% | reading the counter's increment site before applying a pre-registered rule |
+| 26 a tolerance that would have been picked, not measured | recorded in advance: Phase 6 is a phase of thresholds |
 
 **None was caught by remembering the rule.** Not one. In every case the
 author knew the principle, had recently written or read it, and produced
