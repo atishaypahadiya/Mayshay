@@ -13,10 +13,10 @@ fetch -> tokenize -> tree build -> style -> layout -> paint
 | 1. HTML to DOM | done (`phase-1`) |
 | 2. CSS to a styled tree | done (`phase-2`) |
 | 3. Layout | done (`phase-3`), including Task H: the 12 corpus pages that crashed were four defects, fixed in `dd31839` |
-| — floats | **deferred indefinitely**, with the cost measured |
-| 4. Paint | not started — `src/mayshay/paint/` is empty |
-| 5. Crawler | not started — `src/mayshay/net/` is empty |
-| 6. The analysis | not started — the actual deliverable |
+| floats | **deferred indefinitely**, with the cost measured |
+| 4. Paint | not started: `src/mayshay/paint/` is empty |
+| 5. Crawler | not started: `src/mayshay/net/` is empty |
+| 6. The analysis | not started: the deliverable |
 
 Layout covers block, inline and line boxes, text measured against a pinned
 Liberation Sans, CSS 2.1 tables and a Flexbox 1 subset. Floats are not
@@ -56,7 +56,7 @@ vendored as a submodule under `tests/html5lib-tests`:
 The submodule is **pinned to `9329e64`**, not tracking `master`. Upstream moved
 its tree-construction fixtures to web-platform-tests and deleted them in
 `224991e`; `9329e64` is the last commit that still carries all 60 `.dat` files.
-Do not advance the pin with `git submodule update --remote` — it will empty the
+Do not advance the pin with `git submodule update --remote`: it will empty the
 corpus, and the conformance suite will skip rather than fail, so the loss is
 easy to miss.
 
