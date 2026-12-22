@@ -13,3 +13,8 @@ data/metrics/*.csv
 out/
 *.png
 !examples/**/*.png
+CLAUDE.md
+.claude/
+/docs/plans/
+/docs/reports/
+/docs/phase-6-backlog.md
