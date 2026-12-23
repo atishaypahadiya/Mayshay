@@ -74,7 +74,7 @@ that the rasterizer changed, not a quiet way to make a failure go away
 from __future__ import annotations
 
 import pytest
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFont
 
 from mayshay.cssparse.cascade import ComputedStyle
 from mayshay.cssparse.values import Length
@@ -137,7 +137,11 @@ def _ink_right_of_pillow_string(text: str, x: float, size: float) -> int | None:
     """
     image = Image.new("L", _CANVAS, 0)
     surface = ImageDraw.Draw(image)
-    surface.text((x, _BASELINE), text, font=raster._font(size), fill=255, anchor="ls")
+    # Pinned: Pillow picks RAQM where fribidi is installed (GitHub's Linux
+    # runners), and RAQM drifts far less than the BASIC layout this control
+    # is about, so the default made the result depend on the machine.
+    font = raster._font(size).font_variant(layout_engine=ImageFont.Layout.BASIC)
+    surface.text((x, _BASELINE), text, font=font, fill=255, anchor="ls")
     box = image.getbbox()
     return None if box is None else box[2]
 
